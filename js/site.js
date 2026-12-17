@@ -27,7 +27,7 @@
   }, true);
   setInterval(function () {
     if (light || !main || main.paused || document.hidden || main.readyState >= 3) return;
-    if (++stalled < 8) return;
+    if (++stalled < (main.currentTime > 0 ? 6 : 14)) return;
     light = true;
     var t = main.currentTime;
     main.src = main.src.replace(/(-av1)?\.mp4$/, '-sm.mp4');
@@ -90,7 +90,7 @@
         light = true;
         back.src = src(c);
         back.load();
-      }, 6000);
+      }, 8000);
     };
 
     var last = 0;
